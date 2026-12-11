@@ -1,10 +1,10 @@
 @echo off
 setlocal
 set "PYTHONPATH=%~dp0;%PYTHONPATH%"
-where py >nul 2>nul
+python -c "import sys; sys.exit(sys.version_info < (3, 10))" >nul 2>nul
 if errorlevel 1 (
-    python -m src %*
-) else (
     py -3 -m src %*
+) else (
+    python -m src %*
 )
 exit /b %errorlevel%

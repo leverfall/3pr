@@ -57,3 +57,26 @@ python -m src run abs.bin abs.csv 30:30
 
 Команда `ABS` берёт адрес из ячейки 20, читает число `-42`
 из ячейки 10 и записывает `42` в ячейку 30.
+
+## Этап 5
+
+Исходный вектор занимает ячейки 100–107, указатели на его элементы —
+ячейки 200–207. Восемь команд `ABS` записывают модули элементов в
+новый вектор по адресам 300–307.
+
+```text
+python -m src assemble tests/vector_mixed.asm vector.bin
+python -m src run vector.bin vector.csv 300:307
+```
+
+Повторите эти две команды с `tests/vector_negative.asm` и
+`tests/vector_limits.asm`. Каждый пример компилируется в 192 байта.
+
+| Пример | Значения в CSV по адресам 300–307 |
+| --- | --- |
+| `vector_mixed.asm` | 5, 12, 0, 1, 8, 99, 17, 4 |
+| `vector_negative.asm` | 1, 2, 3, 4, 5, 6, 7, 8 |
+| `vector_limits.asm` | 134217728, 134217727, 0, 64, 64, 1024, 1024, 17 |
+
+Для проверки всех этапов выполните
+`python -m unittest discover -s tests -v`.
