@@ -42,8 +42,9 @@ def execute(instruction, memory):
     elif name == "WRITE":
         d, = extra
         memory.write(memory.read(d) + c, memory.read(b))
-    else:
-        raise ValueError(f"операция {name} ещё не реализована")
+    elif name == "ABS":
+        address = memory.read(b)
+        memory.write(c, abs(memory.read(address)))
 
 
 def run(program):

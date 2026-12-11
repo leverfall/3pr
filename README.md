@@ -47,3 +47,13 @@ python -m src run copy.bin copy.csv 100:102
 
 В Windows вместо `python -m src` можно запустить `run.bat`,
 в Linux — `sh run.sh`.
+
+## Этап 4
+
+```text
+python -m src assemble tests/abs.asm abs.bin
+python -m src run abs.bin abs.csv 30:30
+```
+
+Команда `ABS` берёт адрес из ячейки 20, читает число `-42`
+из ячейки 10 и записывает `42` в ячейку 30.
