@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from .isa import OPERATIONS, Instruction
+from .machine_code import encode, format_bytes
 
 
 def parse_number(text):
@@ -54,11 +55,14 @@ def main():
     args = parser.parse_args()
     try:
         instructions = parse_program(args.source.read_text(encoding="utf-8-sig"))
+        words = [encode(instruction) for instruction in instructions]
+        size = args.output.write_bytes(b"".join(words))
     except (OSError, ValueError) as error:
         parser.exit(1, f"Ошибка: {error}\n")
+    print(f"Размер двоичного файла: {size} байт")
     if args.test_mode:
-        for instruction in instructions:
-            print(instruction.fields_text())
+        for word in words:
+            print(format_bytes(word))
 
 
 if __name__ == "__main__":
