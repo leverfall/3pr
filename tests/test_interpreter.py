@@ -33,7 +33,8 @@ class InterpreterTests(unittest.TestCase):
             with output.open(encoding="utf-8", newline="") as stream:
                 rows = list(csv.reader(stream))
         self.assertEqual(
-            rows, [["address", "value"], ["100", "7"], ["101", "-3"], ["102", "42"]]
+            rows,
+            [["address", "value"], ["100", "7"], ["101", "-3"], ["102", "42"]],
         )
 
     def test_incomplete_instruction(self):

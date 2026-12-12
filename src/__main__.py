@@ -13,7 +13,9 @@ def main():
     parser.add_argument("arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     sys.argv[1:] = args.arguments
-    command = assembler.main if args.command == "assemble" else interpreter.main
+    command = (
+        assembler.main if args.command == "assemble" else interpreter.main
+    )
     command()
 
 

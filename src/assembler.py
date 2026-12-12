@@ -17,12 +17,12 @@ def parse_number(text):
 
 def parse_instruction(text):
     """Разобрать мнемонику и проверить поля операндов."""
-    tokens = text.split(maxsplit=1)
-    name = tokens[0].upper()
+    mnemonic, *operand_text = text.split(maxsplit=1)
+    name = mnemonic.upper()
     if name not in OPERATIONS:
         raise ValueError(f"неизвестная команда {name}")
     fields = OPERATIONS[name].fields
-    arguments = tokens[1].split(",") if len(tokens) == 2 else []
+    arguments = operand_text[0].split(",") if operand_text else []
     if len(arguments) != len(fields):
         raise ValueError(f"{name} требует {len(fields)} операнда")
     values = tuple(parse_number(argument.strip()) for argument in arguments)
@@ -54,7 +54,8 @@ def main():
     parser.add_argument("--test-mode", action="store_true")
     args = parser.parse_args()
     try:
-        instructions = parse_program(args.source.read_text(encoding="utf-8-sig"))
+        source = args.source.read_text(encoding="utf-8-sig")
+        instructions = parse_program(source)
         words = [encode(instruction) for instruction in instructions]
         size = args.output.write_bytes(b"".join(words))
     except (OSError, ValueError) as error:

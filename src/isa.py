@@ -39,7 +39,9 @@ C_ADDRESS = Field(24, ADDRESS_BITS)
 OPERATIONS = {
     "LOAD": Operation(41, (B, Field(24, CONSTANT_BITS, signed=True))),
     "READ": Operation(18, (B, C_ADDRESS)),
-    "WRITE": Operation(12, (B, Field(24, OFFSET_BITS), Field(32, ADDRESS_BITS))),
+    "WRITE": Operation(
+        12, (B, Field(24, OFFSET_BITS), Field(32, ADDRESS_BITS))
+    ),
     "ABS": Operation(55, (B, C_ADDRESS)),
 }
 MNEMONICS = {operation.opcode: name for name, operation in OPERATIONS.items()}
